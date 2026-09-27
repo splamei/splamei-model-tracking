@@ -57,6 +57,14 @@ public class ModelPointMapper : MonoBehaviour
 
     public List<GameObject> jointObjects = new List<GameObject>();
 
+    [Header("Warning indicators")]
+    public Animation poorConnectionAnimation;
+    public float poorConnectionDisplayCooldown = 0f;
+    public AnimationClip poorConnectionAnimationStart, poorConnectionAnimationEnd, poorConnectionAnimationCancel;
+    public Animation lostConnectionAnimation;
+    public AnimationClip lostConnectionAnimationStart, lostConnectionAnimationEnd;
+    public bool showingPoorConnection, showingLostConnection;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -92,6 +100,75 @@ public class ModelPointMapper : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (lostConnectionAnimation.gameObject.activeSelf && poorConnectionAnimation.gameObject.activeSelf && !poorConnectionAnimation.isPlaying)
+        {
+            poorConnectionAnimation.gameObject.SetActive(false);
+            showingPoorConnection = false;
+        }
+
+        if (!showingLostConnection && lostConnectionAnimation.gameObject.activeSelf && !lostConnectionAnimation.isPlaying)
+        {
+            lostConnectionAnimation.gameObject.SetActive(false);
+        }
+        if (!showingPoorConnection && poorConnectionAnimation.gameObject.activeSelf && !poorConnectionAnimation.isPlaying)
+        {
+            poorConnectionAnimation.gameObject.SetActive(false);
+        }
+
+        if (!poorConnectionAnimation.gameObject.activeSelf && latency >= 1000f && !lostConnectionAnimation.gameObject.activeSelf)
+        {
+            poorConnectionAnimation.gameObject.SetActive(true);
+            poorConnectionAnimation.clip = poorConnectionAnimationStart;
+            poorConnectionAnimation.Play();
+            showingPoorConnection = true;
+
+            poorConnectionDisplayCooldown = 0.01f;
+        }
+        else if (!lostConnectionAnimation.gameObject.activeSelf && latency > 1500f && poorConnectionAnimation.gameObject.activeSelf)
+        {
+            poorConnectionAnimation.clip = poorConnectionAnimationCancel;
+            poorConnectionAnimation.Play();
+            showingPoorConnection = false;
+
+            lostConnectionAnimation.gameObject.SetActive(true);
+            lostConnectionAnimation.clip = lostConnectionAnimationStart;
+            lostConnectionAnimation.Play();
+            showingLostConnection = true;
+
+            poorConnectionDisplayCooldown = 0f;
+        }
+        else if (latency < 1000f)
+        {
+            if (poorConnectionAnimation.gameObject.activeSelf)
+            {
+                if (poorConnectionDisplayCooldown > 0)
+                {
+                    poorConnectionDisplayCooldown += Time.deltaTime;
+                    if (poorConnectionDisplayCooldown > 4f)
+                    {
+                        poorConnectionDisplayCooldown = 0f;
+                    }
+                }
+                else
+                {
+                    poorConnectionAnimation.clip = poorConnectionAnimationEnd;
+                    poorConnectionAnimation.Play();
+                    showingPoorConnection = false;
+                }
+            }
+
+            if (lostConnectionAnimation.gameObject.activeSelf)
+            {
+                lostConnectionAnimation.clip = lostConnectionAnimationEnd;
+                lostConnectionAnimation.Play();
+                showingLostConnection = false;
+            }
+        }
+        else if (showingPoorConnection && !showingLostConnection)
+        {
+            poorConnectionDisplayCooldown = 0.01f;
+        }
+
         if (!currentlyCalibrating)
         {
             scale = GlobalData.getSettingsDataFloat(saveSystem, GlobalData.settingsData.scale);
