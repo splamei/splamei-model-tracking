@@ -266,7 +266,7 @@ public class ModelPointMapper : MonoBehaviour
         setSpherePos(wristL, p.wristLeft, rootOffset);
         setSpherePos(wristR, p.wristRight, rootOffset);
 
-        setSpherePos(handL, p.handLeft, rootOffset);
+        setSpherePos(handL, p.handLeft, rootOffset, handScaleL);
         setSpherePos(handR, p.handRight, rootOffset);
 
         setSpherePos(hipL, p.hipLeft, rootOffset);
@@ -314,7 +314,7 @@ public class ModelPointMapper : MonoBehaviour
         return obj;
     }
 
-    private void setSpherePos(GameObject obj, UdpReceiver.Vec3 v, Vector3 offset)
+    private void setSpherePos(GameObject obj, UdpReceiver.Vec3 v, Vector3 offset, float localScale = 0f)
     {
         if (obj == null) { return; }
 
@@ -343,11 +343,18 @@ public class ModelPointMapper : MonoBehaviour
             target = currentPos + movementSize.normalized * maxMovement;
         }
 
+        Vector3 finalPos = target;
+        if (localScale != 0f)
+        {
+            var p = udpReceiver.getLatest();
+            finalPos = applyScaleToJoint(toUnityPos(p.shoulderLeft), toUnityPos(v), localScale);
+        }
+
         Vector3 vel = velocities[obj];
 
         Vector3 smoothed = Vector3.SmoothDamp(
             currentPos,
-            target,
+            finalPos,
             ref vel,
             smoothTime
         );
@@ -424,7 +431,7 @@ public class ModelPointMapper : MonoBehaviour
             (getModelBonePos(HumanBodyBones.LeftFoot).z + getModelBonePos(HumanBodyBones.RightFoot).z) / 2f
         );
 
-        
+        handScaleL = getScaleForJoint(toUnityPosNoScale(p.handLeft), getModelBonePos(HumanBodyBones.LeftHand), toUnityPosNoScale(p.elbowLeft));
 
         modelImporterSpawner.triggerModelSwap(true, false);
     }
@@ -433,5 +440,31 @@ public class ModelPointMapper : MonoBehaviour
     {
         Vector3 ogPos =  modelAni.GetBoneTransform(bone).position;
         return new Vector3(ogPos.x, ogPos.y, ogPos.z);
+    }
+
+    private float getScaleForJoint(Vector3 originPoint, Vector3 modelJointPos, Vector3 trackerJoinPos)
+    {
+        Vector3 anchoredPointyModel = modelJointPos - originPoint;
+        Vector3 anchoredPointyTracker = trackerJoinPos - originPoint;
+
+        float scale = divide(anchoredPointyTracker.x, anchoredPointyModel.x);
+        return scale;
+    }
+
+    private float divide(float numberOne, float numberTwo)
+    {
+        if (float.IsInfinity(numberOne) || float.IsNaN(numberOne)) { return 0; }
+        if (float.IsInfinity(numberTwo) || float.IsNaN(numberTwo)) { return 0; }
+
+        if (numberOne == 0f || numberTwo == 0f) { return 0; }
+
+        return numberOne / numberTwo;
+    }
+
+    public Vector3 applyScaleToJoint(Vector3 anchorPoint, Vector3 trackerJoint, float scale)
+    {
+        Vector3 anchoredPoint = trackerJoint - anchorPoint;
+        Vector3 finalAnchoredPoint = new Vector3(divide(anchoredPoint.x, scale), divide(anchoredPoint.y, scale), divide(anchoredPoint.z, scale));
+        return finalAnchoredPoint + anchorPoint;
     }
 }
