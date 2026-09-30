@@ -258,8 +258,8 @@ public class ModelPointMapper : MonoBehaviour
         setSpherePos(neck, p.neck, rootOffset, 0, zero);
         setSpherePos(spine, p.spineBase, rootOffset, 0, zero);
 
-        setSpherePos(shoulderL, p.shoulderLeft, rootOffset, 0, zero);
-        setSpherePos(shoulderR, p.shoulderRight, rootOffset, 0, zero);
+        setSpherePos(shoulderL, p.shoulderLeft, rootOffset, 0, p.shoulderLeft);
+        setSpherePos(shoulderR, p.shoulderRight, rootOffset, 0, p.shoulderRight);
 
         setSpherePos(elbowL, p.elbowLeft, rootOffset, elbowScaleL, p.shoulderLeft);
         setSpherePos(elbowR, p.elbowRight, rootOffset, elbowScaleR, p.shoulderRight);
@@ -270,8 +270,8 @@ public class ModelPointMapper : MonoBehaviour
         setSpherePos(handL, p.handLeft, rootOffset, handScaleL, p.shoulderLeft);
         setSpherePos(handR, p.handRight, rootOffset, handScaleR, p.shoulderRight);
 
-        setSpherePos(hipL, p.hipLeft, rootOffset, 0, zero);
-        setSpherePos(hipR, p.hipRight, rootOffset, 0, zero);
+        setSpherePos(hipL, p.hipLeft, rootOffset, 0, p.hipLeft);
+        setSpherePos(hipR, p.hipRight, rootOffset, 0, p.hipRight);
 
         setSpherePos(kneeL, p.kneeLeft, rootOffset, kneeScaleL, p.hipLeft);
         setSpherePos(kneeR, p.kneeRight, rootOffset, kneeScaleR, p.hipRight);
@@ -345,10 +345,7 @@ public class ModelPointMapper : MonoBehaviour
         }
 
         Vector3 finalPos = target;
-        if (localScale != 0f)
-        {
-            finalPos = applyScaleToJoint(toUnityPosNoScale(anchorPoint), toUnityPosNoScale(v), localScale);
-        }
+        finalPos = applyScaleToJoint(toUnityPosNoScale(anchorPoint), toUnityPosNoScale(v), localScale);
 
         Vector3 vel = velocities[obj];
 
