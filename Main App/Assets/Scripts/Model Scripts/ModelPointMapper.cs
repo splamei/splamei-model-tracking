@@ -323,7 +323,18 @@ public class ModelPointMapper : MonoBehaviour
         float maxMovement = GlobalData.getSettingsDataFloat(saveSystem, GlobalData.settingsData.maxMovement);//0.4f;
         float smoothTime = GlobalData.getSettingsDataFloat(saveSystem, GlobalData.settingsData.smoothing);//0.05f;
 
-        Vector3 target = (new Vector3(-v.x, v.y, v.z) + offset) * scale;
+        UdpReceiver.Vec3 zero = new UdpReceiver.Vec3();
+        Vector3 initalPos;
+        if (!anchorPoint.Equals(zero))
+        {
+            initalPos = applyScaleToJoint(toUnityPosNoScale2(anchorPoint), toUnityPosNoScale2(v), localScale);
+        }
+        else
+        {
+            initalPos = toUnityPosNoScale2(v);
+        }
+
+        Vector3 target = (initalPos + offset) * scale;
         Quaternion quaternion = new Quaternion(v.xR, v.yR, v.zR, 0);
 
         if (!velocities.ContainsKey(obj))
@@ -344,14 +355,11 @@ public class ModelPointMapper : MonoBehaviour
             target = currentPos + movementSize.normalized * maxMovement;
         }
 
-        Vector3 finalPos = target;
-        finalPos = applyScaleToJoint(toUnityPosNoScale(anchorPoint), toUnityPosNoScale(v), localScale);
-
         Vector3 vel = velocities[obj];
 
         Vector3 smoothed = Vector3.SmoothDamp(
             currentPos,
-            finalPos,
+            target,
             ref vel,
             smoothTime
         );
@@ -370,6 +378,11 @@ public class ModelPointMapper : MonoBehaviour
     private Vector3 toUnityPosNoScale(UdpReceiver.Vec3 v)
     {
         return new Vector3(v.x, v.y, -v.z);
+    }
+
+    private Vector3 toUnityPosNoScale2(UdpReceiver.Vec3 v)
+    {
+        return new Vector3(-v.x, v.y, v.z);
     }
 
     public void reBaseCalibrate()

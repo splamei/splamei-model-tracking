@@ -5647,6 +5647,19 @@ MonoBehaviour:
   ankleR: {fileID: 0}
   footL: {fileID: 0}
   footR: {fileID: 0}
+  headScale: 0
+  elbowScaleL: 0
+  elbowScaleR: 0
+  wristScaleL: 0
+  wristScaleR: 0
+  handScaleL: 0
+  handScaleR: 0
+  kneeScaleL: 0
+  kneeScaleR: 0
+  ankleScaleL: 0
+  ankleScaleR: 0
+  footScaleL: 0
+  footScaleR: 0
   jointObjects: []
   poorConnectionAnimation: {fileID: 84975007}
   poorConnectionDisplayCooldown: 0
