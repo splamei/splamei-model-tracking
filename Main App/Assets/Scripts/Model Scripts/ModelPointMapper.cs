@@ -253,33 +253,34 @@ public class ModelPointMapper : MonoBehaviour
             Time.deltaTime * 10f
         );
 
+        UdpReceiver.Vec3 zero = new UdpReceiver.Vec3();
         //setSpherePos(head, p.head, rootOffset);
-        setSpherePos(neck, p.neck, rootOffset);
-        setSpherePos(spine, p.spineBase, rootOffset);
+        setSpherePos(neck, p.neck, rootOffset, 0, zero);
+        setSpherePos(spine, p.spineBase, rootOffset, 0, zero);
 
-        setSpherePos(shoulderL, p.shoulderLeft, rootOffset);
-        setSpherePos(shoulderR, p.shoulderRight, rootOffset);
+        setSpherePos(shoulderL, p.shoulderLeft, rootOffset, 0, zero);
+        setSpherePos(shoulderR, p.shoulderRight, rootOffset, 0, zero);
 
-        setSpherePos(elbowL, p.elbowLeft, rootOffset);
-        setSpherePos(elbowR, p.elbowRight, rootOffset);
+        setSpherePos(elbowL, p.elbowLeft, rootOffset, elbowScaleL, p.shoulderLeft);
+        setSpherePos(elbowR, p.elbowRight, rootOffset, elbowScaleR, p.shoulderRight);
 
-        setSpherePos(wristL, p.wristLeft, rootOffset);
-        setSpherePos(wristR, p.wristRight, rootOffset);
+        setSpherePos(wristL, p.wristLeft, rootOffset, wristScaleL, p.shoulderLeft);
+        setSpherePos(wristR, p.wristRight, rootOffset, wristScaleR, p.shoulderRight);
 
-        setSpherePos(handL, p.handLeft, rootOffset, handScaleL);
-        setSpherePos(handR, p.handRight, rootOffset);
+        setSpherePos(handL, p.handLeft, rootOffset, handScaleL, p.shoulderLeft);
+        setSpherePos(handR, p.handRight, rootOffset, handScaleR, p.shoulderRight);
 
-        setSpherePos(hipL, p.hipLeft, rootOffset);
-        setSpherePos(hipR, p.hipRight, rootOffset);
+        setSpherePos(hipL, p.hipLeft, rootOffset, 0, zero);
+        setSpherePos(hipR, p.hipRight, rootOffset, 0, zero);
 
-        setSpherePos(kneeL, p.kneeLeft, rootOffset);
-        setSpherePos(kneeR, p.kneeRight, rootOffset);
+        setSpherePos(kneeL, p.kneeLeft, rootOffset, kneeScaleL, p.hipLeft);
+        setSpherePos(kneeR, p.kneeRight, rootOffset, kneeScaleR, p.hipRight);
 
-        setSpherePos(ankleL, p.ankleLeft, rootOffset);
-        setSpherePos(ankleR, p.ankleRight, rootOffset);
+        setSpherePos(ankleL, p.ankleLeft, rootOffset, ankleScaleL, p.hipLeft);
+        setSpherePos(ankleR, p.ankleRight, rootOffset, ankleScaleR, p.hipRight);
 
-        setSpherePos(footL, p.ankleLeft, rootOffset);
-        setSpherePos(footR, p.ankleRight, rootOffset);
+        setSpherePos(footL, p.ankleLeft, rootOffset, footScaleL, p.hipLeft);
+        setSpherePos(footR, p.ankleRight, rootOffset, footScaleR, p.hipRight);
         footL.transform.rotation = Quaternion.Euler(0, 180, 0);
         footR.transform.rotation = Quaternion.Euler(0, 180, 0);
 
@@ -314,7 +315,7 @@ public class ModelPointMapper : MonoBehaviour
         return obj;
     }
 
-    private void setSpherePos(GameObject obj, UdpReceiver.Vec3 v, Vector3 offset, float localScale = 0f)
+    private void setSpherePos(GameObject obj, UdpReceiver.Vec3 v, Vector3 offset, float localScale, UdpReceiver.Vec3 anchorPoint)
     {
         if (obj == null) { return; }
 
@@ -346,8 +347,7 @@ public class ModelPointMapper : MonoBehaviour
         Vector3 finalPos = target;
         if (localScale != 0f)
         {
-            var p = udpReceiver.getLatest();
-            finalPos = applyScaleToJoint(toUnityPos(p.shoulderLeft), toUnityPos(v), localScale);
+            finalPos = applyScaleToJoint(toUnityPosNoScale(anchorPoint), toUnityPosNoScale(v), localScale);
         }
 
         Vector3 vel = velocities[obj];
@@ -431,7 +431,25 @@ public class ModelPointMapper : MonoBehaviour
             (getModelBonePos(HumanBodyBones.LeftFoot).z + getModelBonePos(HumanBodyBones.RightFoot).z) / 2f
         );
 
-        handScaleL = getScaleForJoint(toUnityPosNoScale(p.handLeft), getModelBonePos(HumanBodyBones.LeftHand), toUnityPosNoScale(p.elbowLeft));
+        // --
+
+        elbowScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftUpperArm), toUnityPosNoScale(p.elbowLeft));
+        wristScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftLowerArm), toUnityPosNoScale(p.wristLeft));
+        handScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftHand), toUnityPosNoScale(p.handLeft));
+
+        elbowScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightUpperArm), toUnityPosNoScale(p.elbowRight));
+        wristScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightLowerArm), toUnityPosNoScale(p.wristRight));
+        handScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightHand), toUnityPosNoScale(p.handRight));
+
+        kneeScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftUpperLeg), toUnityPosNoScale(p.kneeLeft));
+        ankleScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftLowerLeg), toUnityPosNoScale(p.ankleLeft));
+        footScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftFoot), toUnityPosNoScale(p.footLeft));
+
+        kneeScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightUpperLeg), toUnityPosNoScale(p.kneeRight));
+        ankleScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightLowerLeg), toUnityPosNoScale(p.ankleRight));
+        footScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightFoot), toUnityPosNoScale(p.footRight));
+
+        // --
 
         modelImporterSpawner.triggerModelSwap(true, false);
     }
@@ -448,6 +466,15 @@ public class ModelPointMapper : MonoBehaviour
         Vector3 anchoredPointyTracker = trackerJoinPos - originPoint;
 
         float scale = divide(anchoredPointyTracker.x, anchoredPointyModel.x);
+        return scale;
+    }
+
+    private float getScaleForJointY(Vector3 originPoint, Vector3 modelJointPos, Vector3 trackerJoinPos)
+    {
+        Vector3 anchoredPointyModel = modelJointPos - originPoint;
+        Vector3 anchoredPointyTracker = trackerJoinPos - originPoint;
+
+        float scale = divide(anchoredPointyTracker.y, anchoredPointyModel.y);
         return scale;
     }
 
