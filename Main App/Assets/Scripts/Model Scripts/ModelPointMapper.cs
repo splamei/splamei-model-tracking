@@ -55,6 +55,15 @@ public class ModelPointMapper : MonoBehaviour
     public GameObject ankleL, ankleR;
     public GameObject footL, footR;
 
+
+    public float headScale;
+    public float elbowScaleL, elbowScaleR;
+    public float wristScaleL, wristScaleR;
+    public float handScaleL, handScaleR;
+    public float kneeScaleL, kneeScaleR;
+    public float ankleScaleL, ankleScaleR;
+    public float footScaleL, footScaleR;
+
     public List<GameObject> jointObjects = new List<GameObject>();
 
     [Header("Warning indicators")]
