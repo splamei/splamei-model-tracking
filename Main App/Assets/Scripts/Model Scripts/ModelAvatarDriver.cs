@@ -88,19 +88,6 @@ public class ModelAvatarDriver : MonoBehaviour
         anim.SetIKPosition(AvatarIKGoal.RightHand, modelPointMapper.handR.transform.position);
         anim.SetIKRotation(AvatarIKGoal.RightHand, rightHandRot);
 
-
-        //anim.SetIKPositionWeight(AvatarIKGoal.LeftHand, 1);
-        //anim.SetIKRotationWeight(AvatarIKGoal.LeftHand, 1);
-
-        //anim.SetIKPosition(AvatarIKGoal.LeftHand, modelPointMapper.handL.transform.position);
-        //anim.SetIKRotation(AvatarIKGoal.LeftHand, modelPointMapper.handL.transform.rotation);
-
-        //anim.SetIKPositionWeight(AvatarIKGoal.RightHand, 1);
-        //anim.SetIKRotationWeight(AvatarIKGoal.RightHand, 1);
-
-        //anim.SetIKPosition(AvatarIKGoal.RightHand, modelPointMapper.handR.transform.position);
-        //anim.SetIKRotation(AvatarIKGoal.RightHand, modelPointMapper.handR.transform.rotation);
-
         // Feet
         anim.SetIKPositionWeight(AvatarIKGoal.LeftFoot, 1);
         anim.SetIKRotationWeight(AvatarIKGoal.LeftFoot, 1);
