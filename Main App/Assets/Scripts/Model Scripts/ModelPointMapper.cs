@@ -443,21 +443,21 @@ public class ModelPointMapper : MonoBehaviour
 
         // --
 
-        elbowScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftUpperArm), toUnityPosNoScale(p.elbowLeft));
-        wristScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftLowerArm), toUnityPosNoScale(p.wristLeft));
-        handScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftHand), toUnityPosNoScale(p.handLeft));
+        elbowScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftUpperArm), toUnityPosNoScale(p.elbowLeft)) / 2f;
+        wristScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftLowerArm), toUnityPosNoScale(p.wristLeft)) / 2f;
+        handScaleL = getScaleForJoint(toUnityPosNoScale(p.shoulderLeft), getModelBonePos(HumanBodyBones.LeftHand), toUnityPosNoScale(p.handLeft)) / 2f;
 
-        elbowScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightUpperArm), toUnityPosNoScale(p.elbowRight));
-        wristScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightLowerArm), toUnityPosNoScale(p.wristRight));
-        handScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightHand), toUnityPosNoScale(p.handRight));
+        elbowScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightUpperArm), toUnityPosNoScale(p.elbowRight)) / 2f;
+        wristScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightLowerArm), toUnityPosNoScale(p.wristRight)) / 2f;
+        handScaleR = getScaleForJoint(toUnityPosNoScale(p.shoulderRight), getModelBonePos(HumanBodyBones.RightHand), toUnityPosNoScale(p.handRight)) / 2f;
 
-        kneeScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftUpperLeg), toUnityPosNoScale(p.kneeLeft));
-        ankleScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftLowerLeg), toUnityPosNoScale(p.ankleLeft));
-        footScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftFoot), toUnityPosNoScale(p.footLeft));
+        kneeScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftUpperLeg), toUnityPosNoScale(p.kneeLeft)) / 2f;
+        ankleScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftLowerLeg), toUnityPosNoScale(p.ankleLeft)) / 2f;
+        footScaleL = getScaleForJointY(toUnityPosNoScale(p.hipLeft), getModelBonePos(HumanBodyBones.LeftFoot), toUnityPosNoScale(p.footLeft)) / 2f;
 
-        kneeScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightUpperLeg), toUnityPosNoScale(p.kneeRight));
-        ankleScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightLowerLeg), toUnityPosNoScale(p.ankleRight));
-        footScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightFoot), toUnityPosNoScale(p.footRight));
+        kneeScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightUpperLeg), toUnityPosNoScale(p.kneeRight)) / 2f;
+        ankleScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightLowerLeg), toUnityPosNoScale(p.ankleRight)) / 2f;
+        footScaleR = getScaleForJointY(toUnityPosNoScale(p.hipRight), getModelBonePos(HumanBodyBones.RightFoot), toUnityPosNoScale(p.footRight)) / 2f;
 
         // --
 
