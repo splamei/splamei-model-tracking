@@ -109,6 +109,7 @@ public class ModelPointMapper : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        // What the actual f*ck is this spagetti code
         if (lostConnectionAnimation.gameObject.activeSelf && poorConnectionAnimation.gameObject.activeSelf && !poorConnectionAnimation.isPlaying)
         {
             poorConnectionAnimation.gameObject.SetActive(false);
