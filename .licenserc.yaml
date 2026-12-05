@@ -7,3 +7,7 @@ header:
 
   paths:
     - '**/*.cs'
+
+  paths-ignore:
+    - "Main App/Assets/StandaloneFileBrowser"
+    - "StandaloneFileBrowser"
