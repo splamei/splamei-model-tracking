@@ -45,7 +45,7 @@ public class CreateSplameiModelTrackingAvi : EditorWindow
 
         GUILayout.Label("Splamei Model Tracking Builder", GUILayout.Width(500), GUILayout.Height(75));
         GUI.skin.label.fontSize = ogSize;
-        GUILayout.Label("Avatar builder version 1.0.0.0");
+        GUILayout.Label("Avatar builder version 1.1.0.0");
 
         EditorGUILayout.Space();
 
