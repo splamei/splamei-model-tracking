@@ -58,7 +58,7 @@ public class BackgroundManager : MonoBehaviour
             MARGINS margins = new MARGINS { cxLeftWidth = -1 };
             DwmExtendFrameIntoClientArea(hWnd, ref margins);
 #else
-            Debug.LogWarning($"[BackgroundManager] Not changing to transparent background as we're not in the Win Player!");
+            Debug.Log($"[BackgroundManager] Not changing to transparent background as we're not in the Win Player!");
 #endif
         }
     }
@@ -86,6 +86,7 @@ public class BackgroundManager : MonoBehaviour
         }
     }
 
+#if UNITY_STANDALONE_WIN
     [DllImport("user32.dll")] private static extern IntPtr GetActiveWindow();
 
     [DllImport("Dwmapi.dll")] private static extern uint DwmExtendFrameIntoClientArea(IntPtr hWnd, ref MARGINS margins);
@@ -94,4 +95,5 @@ public class BackgroundManager : MonoBehaviour
     {
         public int cxLeftWidth, cxRightWidth, cyTopHeight, cyBottomHeight;
     }
+#endif
 }
