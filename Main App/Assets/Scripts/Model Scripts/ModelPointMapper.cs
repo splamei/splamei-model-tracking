@@ -413,19 +413,22 @@ public class ModelPointMapper : MonoBehaviour
         float trackerHeadY = toUnityPosNoScale(p.head).y;
 
         float trackerHeight = 0;
-        if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { trackerHeight = trackerHeadY - trackerFootY; }
-        else { trackerHeight = trackerShoulderY - trackerFootY; }
+        //if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { trackerHeight = trackerHeadY - trackerFootY; }
+        //else { trackerHeight = trackerShoulderY - trackerFootY; }
+        trackerHeight = trackerHeadY - trackerFootY;
 
         float modelShoulderY = (getModelBonePos(HumanBodyBones.LeftUpperArm).y + getModelBonePos(HumanBodyBones.RightUpperArm).y) / 2f;
         float modelFootY = (getModelBonePos(HumanBodyBones.LeftFoot).y + getModelBonePos(HumanBodyBones.RightFoot).y) / 2f;
         float modelHeadY = getModelBonePos(HumanBodyBones.Head).y;
 
         float modelHeight = 0;
-        if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { modelHeight = modelHeadY - modelFootY; }
-        else { modelHeight = modelShoulderY - modelFootY; }
+        //if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { modelHeight = modelHeadY - modelFootY; }
+        //else { modelHeight = modelShoulderY - modelFootY; }
+        modelHeight = modelHeadY - modelFootY;
 
-        if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { scale = modelHeight / trackerHeight; }
-        else { scale = (modelHeight / trackerHeight) + 0.2f; }
+        //if (GlobalData.getSettingsDataBool(saveSystem, GlobalData.settingsData.headRotationFromBridge)) { scale = modelHeight / trackerHeight; }
+        //else { scale = (modelHeight / trackerHeight) + 0.2f; }
+        scale = modelHeight / trackerHeight;
 
         if (scale <= 0.001f || float.IsInfinity(scale) || float.IsNaN(scale)) { scale = 0.001f; }
         GlobalData.setSettingsDataFloat(saveSystem, GlobalData.settingsData.scale, scale);
