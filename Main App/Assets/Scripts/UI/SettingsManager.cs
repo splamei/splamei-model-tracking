@@ -49,6 +49,7 @@ public class SettingsManager : MonoBehaviour
 
     [Header("Visuals")]
     public Dropdown backgroundDropdown;
+    public Toggle cameraLookAtMeToggle, cameraFollowMeToggle;
     public InputField cameraPosX, cameraPosY, cameraPosZ;
     public InputField cameraRotX, cameraRotY, cameraRotZ;
 
@@ -90,6 +91,9 @@ public class SettingsManager : MonoBehaviour
         cameraRotY.text = saveSystem.cameraRot.y.ToString();
         cameraRotZ.text = saveSystem.cameraRot.z.ToString();
 
+        cameraLookAtMeToggle.isOn = saveSystem.cameraLookAtMe;
+        cameraFollowMeToggle.isOn = saveSystem.cameraFollowMe;
+
         for (int i = 0; i < backgroundDropdown.options.Count; i++)
         {
             string currentOption = backgroundDropdown.options[i].text;
@@ -123,6 +127,8 @@ public class SettingsManager : MonoBehaviour
 
         saveSystem.cameraPos = new Vector3(zeroIfNull(cameraPosX.text), zeroIfNull(cameraPosY.text), zeroIfNull(cameraPosZ.text));
         saveSystem.cameraRot = new Vector3(zeroIfNull(cameraRotX.text), zeroIfNull(cameraRotY.text), zeroIfNull(cameraRotZ.text));
+        saveSystem.cameraLookAtMe = cameraLookAtMeToggle.isOn;
+        saveSystem.cameraFollowMe = cameraFollowMeToggle.isOn;
 
         for (int i = 0; i < backgroundEnumToStruct.Count; i++)
         {
