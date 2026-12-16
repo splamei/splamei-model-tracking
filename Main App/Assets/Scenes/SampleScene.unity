@@ -14135,6 +14135,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   saveSystem: {fileID: 170602496}
+  modelPointMapper: {fileID: 908931852}
   cameraObj: {fileID: 963194227}
   settingsObj: {fileID: 2041263340}
 --- !u!4 &1228502335
