@@ -36,6 +36,8 @@ public class SaveSystem : MonoBehaviour
     public SaveGlobal.backgroundType backgroundType = SaveGlobal.backgroundType.skybox;
     public Vector3 cameraPos;
     public Vector3 cameraRot;
+    public bool cameraLookAtMe = false;
+    public bool cameraFollowMe = false;
 
     public int port;
 
@@ -63,6 +65,8 @@ public class SaveSystem : MonoBehaviour
             backgroundType = player.backgroundType;
             cameraPos = player.cameraPos;
             cameraRot = player.cameraRot;
+            cameraLookAtMe = player.cameraLookAtMe;
+            cameraFollowMe = player.cameraFollowMe;
 
             port = player.port;
 

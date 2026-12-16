@@ -20,9 +20,12 @@ using UnityEngine;
 public class CameraController : MonoBehaviour
 {
     public SaveSystem saveSystem;
+    public ModelPointMapper modelPointMapper;
     public Camera cameraObj;
 
     public GameObject settingsObj;
+
+    private Vector3 moveVel = Vector3.zero;
 
     // Start is called before the first frame update
     void Start()
@@ -37,30 +40,54 @@ public class CameraController : MonoBehaviour
             return;
         }
 
-        Vector3 cameraPos = saveSystem.cameraPos;
-
-        float moveSpeed = 2f;
-
-        if (Input.GetKey(KeyCode.LeftArrow))
+        if (saveSystem.cameraFollowMe)
         {
-            cameraPos.x += moveSpeed * Time.deltaTime;
+            Vector3 cameraOffset = saveSystem.cameraPos;
+            GameObject modelObj = modelPointMapper.modelRoot;
+            Vector3 modelPos = modelObj.transform.position;
+
+            Vector3 targetPos = modelPos + cameraOffset + new Vector3(0, 0, -2f);
+
+            cameraObj.transform.position = Vector3.SmoothDamp(cameraObj.transform.position, targetPos, ref moveVel, 0.8f);
         }
-        if (Input.GetKey(KeyCode.RightArrow))
+        else
         {
-            cameraPos.x -= moveSpeed * Time.deltaTime;
-        }
-        if (Input.GetKey(KeyCode.UpArrow))
-        {
-            cameraPos.y -= moveSpeed * Time.deltaTime;
-        }
-        if (Input.GetKey(KeyCode.DownArrow))
-        {
-            cameraPos.y += moveSpeed * Time.deltaTime;
+            Vector3 cameraPos = saveSystem.cameraPos;
+
+            float moveSpeed = 2f;
+
+            if (Input.GetKey(KeyCode.LeftArrow))
+            {
+                cameraPos.x += moveSpeed * Time.deltaTime;
+            }
+            if (Input.GetKey(KeyCode.RightArrow))
+            {
+                cameraPos.x -= moveSpeed * Time.deltaTime;
+            }
+            if (Input.GetKey(KeyCode.UpArrow))
+            {
+                cameraPos.y -= moveSpeed * Time.deltaTime;
+            }
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                cameraPos.y += moveSpeed * Time.deltaTime;
+            }
+
+            saveSystem.cameraPos = cameraPos;
+
+            cameraPos.z -= 2;
+            cameraObj.transform.position = cameraPos;
         }
 
-        saveSystem.cameraPos = cameraPos;
+        if (saveSystem.cameraLookAtMe)
+        {
+            GameObject modelObj = modelPointMapper.modelRoot;
+            Vector3 targetPos = modelObj.transform.position + new Vector3(0, 10, 0);
 
-        cameraPos.z -= 2;
-        cameraObj.transform.position = cameraPos;
+            Vector3 lookDir = targetPos - cameraObj.transform.position;
+            lookDir.y = 0;
+            Quaternion rotation = Quaternion.LookRotation(lookDir);
+            cameraObj.transform.rotation = Quaternion.Slerp(cameraObj.transform.rotation, rotation, Time.deltaTime / 0.8f);
+        }
     }
 }

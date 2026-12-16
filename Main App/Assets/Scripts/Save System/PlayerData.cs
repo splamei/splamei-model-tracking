@@ -35,6 +35,8 @@ public class PlayerData
     public SaveGlobal.backgroundType backgroundType;
     public Vector3 cameraPos;
     public Vector3 cameraRot;
+    public bool cameraLookAtMe;
+    public bool cameraFollowMe;
 
     public int port;
 
@@ -56,6 +58,8 @@ public class PlayerData
         backgroundType = player.backgroundType;
         cameraPos = player.cameraPos;
         cameraRot = player.cameraRot;
+        cameraLookAtMe = player.cameraLookAtMe;
+        cameraFollowMe = player.cameraFollowMe;
 
         port = player.port;
     }
