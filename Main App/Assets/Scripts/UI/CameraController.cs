@@ -48,7 +48,7 @@ public class CameraController : MonoBehaviour
 
             Vector3 targetPos = modelPos + cameraOffset + new Vector3(0, 0, -2f);
 
-            cameraObj.transform.position = Vector3.SmoothDamp(cameraObj.transform.position, targetPos, ref moveVel, 0.7f);
+            cameraObj.transform.position = Vector3.SmoothDamp(cameraObj.transform.position, targetPos, ref moveVel, 0.8f);
         }
         else
         {
@@ -87,7 +87,7 @@ public class CameraController : MonoBehaviour
             Vector3 lookDir = targetPos - cameraObj.transform.position;
             lookDir.y = 0;
             Quaternion rotation = Quaternion.LookRotation(lookDir);
-            cameraObj.transform.rotation = Quaternion.Slerp(cameraObj.transform.rotation, rotation, Time.deltaTime);
+            cameraObj.transform.rotation = Quaternion.Slerp(cameraObj.transform.rotation, rotation, Time.deltaTime / 0.8f);
         }
     }
 }
