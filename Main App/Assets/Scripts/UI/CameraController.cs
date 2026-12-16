@@ -78,5 +78,16 @@ public class CameraController : MonoBehaviour
             cameraPos.z -= 2;
             cameraObj.transform.position = cameraPos;
         }
+
+        if (saveSystem.cameraLookAtMe)
+        {
+            GameObject modelObj = modelPointMapper.modelRoot;
+            Vector3 targetPos = modelObj.transform.position + new Vector3(0, 10, 0);
+
+            Vector3 lookDir = targetPos - cameraObj.transform.position;
+            lookDir.y = 0;
+            Quaternion rotation = Quaternion.LookRotation(lookDir);
+            cameraObj.transform.rotation = Quaternion.Slerp(cameraObj.transform.rotation, rotation, Time.deltaTime);
+        }
     }
 }
