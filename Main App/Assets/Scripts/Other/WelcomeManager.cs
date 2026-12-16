@@ -12,6 +12,10 @@ public class WelcomeManager : MonoBehaviour
     public GameObject aviManager;
     public GameObject sceneUI;
 
+    public ModelPointMapper modelPointMapper;
+
+    public GameObject welcomeScreen;
+
     [Header("Pages")]
     public List<GameObject> pages;
 
@@ -23,10 +27,16 @@ public class WelcomeManager : MonoBehaviour
     {
         if (saveSystem.showedWelcomeVer == 1)
         {
+            welcomeScreen.SetActive(false);
             avatarRoot.SetActive(true);
             udpReceiver.SetActive(true);
             aviManager.SetActive(true);
             sceneUI.SetActive(true);
+        }
+        else
+        {
+            Application.targetFrameRate = 60;
+            welcomeScreen.SetActive(true);
         }
     }
 
@@ -72,5 +82,41 @@ public class WelcomeManager : MonoBehaviour
             animationTarget.clip = pageShowAni;
             animationTarget.Play();
         }
+    }
+
+    public void getAvatar()
+    {
+        avatarRoot.SetActive(true);
+        aviManager.SetActive(true);
+        udpReceiver.SetActive(true);
+
+        toPage(3);
+    }
+
+    public void getTracker()
+    {
+        if (modelPointMapper.latency < 100f && !string.IsNullOrEmpty(modelPointMapper.bridgeId))
+        {
+            if (modelPointMapper.modelRoot != null)
+            {
+                toPage(6);
+            }
+            else
+            {
+                toPage(5);
+            }
+        }
+        else
+        {
+            toPage(4);
+        }
+    }
+
+    public void finish()
+    {
+        welcomeScreen.SetActive(false);
+        sceneUI.SetActive(true);
+        saveSystem.showedWelcomeVer = 1;
+        saveSystem.save();
     }
 }
