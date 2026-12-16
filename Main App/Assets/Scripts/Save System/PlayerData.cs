@@ -22,6 +22,8 @@ public class PlayerData
     public string gameVer;
     public int saveVer;
 
+    public int showedWelcomeVer = 0;
+
     public float modelScale;
     public float modelSmoothing;
     public float modelDeadzoneSize;
@@ -40,6 +42,8 @@ public class PlayerData
     {
         gameVer = player.gameVer;
         saveVer = player.saveVer;
+
+        showedWelcomeVer = player.showedWelcomeVer;
 
         modelScale = player.modelScale;
         modelSmoothing = player.modelSmoothing;
