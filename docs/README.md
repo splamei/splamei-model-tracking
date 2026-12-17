@@ -4,4 +4,4 @@ This is the official documentation for Splamei Model Tracking, so you can learn 
 
 ## The basics
 
-- [Getting started](https://splamei.github.io/splamei-model-tracking/basics/getting-started)
+- [Getting started](https://splamei.github.io/splamei-model-tracking/basics/getting-started.html)
