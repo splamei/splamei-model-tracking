@@ -39,6 +39,6 @@ Once you have launched Splamei Model Tracking, you'll see a welcome screen. This
 
 Where you go next depends on what stage you're at with the app:
 
-- If you don't have an avatar ready, you'll need to get one ready and converted which you can learn about here. (WIP)
+- If you don't have an avatar ready, you'll need to get one ready and converted which you can [learn about here](https://splamei.github.io/splamei-model-tracking/avatars/creating-an-avatar.html).
 - If you do have an avatar set-up but no bridge app, you'll need to get that set up so you can be tracked.  You can learn about that here. (WIP)
 - Otherwise you can continue with the 'Setting up the app' section found here (WIP)
