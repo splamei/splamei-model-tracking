@@ -1,3 +1,7 @@
-# Splamei Model Tracking Docs
+# Welcome to the Splamei Model Tracking Docs!
 
-Hello World!
+This is the official documentation for Splamei Model Tracking, so you can learn how to use the app and know everything there is.
+
+## The basics
+
+- [Getting started](https://splamei.github.io/splamei-model-tracking/basics/getting-started)
